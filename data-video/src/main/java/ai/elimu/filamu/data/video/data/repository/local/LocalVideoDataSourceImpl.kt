@@ -20,7 +20,7 @@ class LocalVideoDataSourceImpl @Inject constructor(
 ) : LocalVideoDataSource {
 
     override suspend fun getVideos(): List<VideoGson> {
-        return ContentProviderUtil.getAllVideoGSONs(
+        return ContentProviderUtil.getAllVideoGsons(
             context, BuildConfig.CONTENT_PROVIDER_APPLICATION_ID
         )
     }
