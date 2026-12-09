@@ -1,7 +1,6 @@
 package ai.elimu.filamu.data.video.viewmodel
 
 import ai.elimu.model.v2.gson.content.VideoGson
-import android.graphics.Bitmap
 import kotlinx.coroutines.flow.StateFlow
 
 /**
@@ -27,7 +26,5 @@ sealed interface LoadVideosUiState {
 interface VideoViewModel {
     val uiState: StateFlow<LoadVideosUiState>
     fun getAllVideos()
-    fun getThumb(videoId: Long, onResult: (Bitmap?) -> Unit)
-    fun getThumbUrl(video: VideoGson, onResult: (String) -> Unit)
     fun readVideoBytes(fileId: Long, onResult: (ByteArray?) -> Unit)
 }
