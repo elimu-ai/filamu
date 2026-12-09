@@ -4,6 +4,7 @@ import ai.elimu.analytics.utils.BundleKeys
 import ai.elimu.analytics.utils.LearningEventUtil
 import ai.elimu.common.utils.ui.setLightStatusBar
 import ai.elimu.common.utils.ui.setStatusBarColorCompat
+import ai.elimu.content_provider.utils.ContentProviderUtil
 import ai.elimu.filamu.BuildConfig
 import ai.elimu.filamu.R
 import ai.elimu.filamu.data.video.viewmodel.LoadVideosUiState
@@ -13,6 +14,7 @@ import ai.elimu.filamu.databinding.ActivityVideosBinding
 import ai.elimu.filamu.databinding.ActivityVideosCoverViewBinding
 import ai.elimu.filamu.ui.video.VideoActivity
 import ai.elimu.filamu.util.SingleClickListener
+import ai.elimu.filamu.util.readImageBytes
 import ai.elimu.model.v2.enums.analytics.LearningEventType
 import ai.elimu.model.v2.gson.content.VideoGson
 import android.content.Intent
@@ -25,7 +27,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.bumptech.glide.Glide
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import timber.log.Timber
 
@@ -96,10 +100,28 @@ class VideosActivity : AppCompatActivity() {
 
             val videoView = ActivityVideosCoverViewBinding.inflate(layoutInflater, binding.gridLayoutVideos, false)
 
-            videoViewModel.getThumbUrl(video) { thumbUrl ->
-                val coverImageView =
-                    videoView.coverImageView
-                Glide.with(this@VideosActivity).load(thumbUrl).into(coverImageView)
+            // Fetch the poster Image from the elimu.ai Content Provider (see https://github.com/elimu-ai/content-provider)
+            val posterImage = video.posterImage
+            if (posterImage == null) {
+                Timber.tag(TAG).w("posterImage is null. Video id: %s", video.id)
+            } else {
+                lifecycleScope.launch(Dispatchers.IO) {
+                    val posterImageGson = ContentProviderUtil.getImageGson(
+                        posterImage.id,
+                        applicationContext,
+                        BuildConfig.CONTENT_PROVIDER_APPLICATION_ID
+                    )
+                    if (posterImageGson == null) {
+                        Timber.tag(TAG).w("posterImageGson is null. Id: %s", posterImage.id)
+                        return@launch
+                    }
+                    readImageBytes(posterImageGson.id)?.let { bytes ->
+                        withContext(Dispatchers.Main) {
+                            Glide.with(this@VideosActivity).load(bytes)
+                                .into(videoView.coverImageView)
+                        }
+                    }
+                }
             }
 
             val coverTitleTextView =
