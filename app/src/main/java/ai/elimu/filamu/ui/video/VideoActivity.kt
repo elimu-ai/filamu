@@ -3,7 +3,6 @@ package ai.elimu.filamu.ui.video
 import ai.elimu.analytics.utils.BundleKeys
 import ai.elimu.analytics.utils.LearningEventUtil
 import ai.elimu.filamu.BuildConfig
-import ai.elimu.filamu.data.ByteArrayDataSourceFactory
 import ai.elimu.filamu.data.video.viewmodel.VideoViewModel
 import ai.elimu.filamu.data.video.viewmodel.VideoViewModelImpl
 import ai.elimu.filamu.databinding.ActivityVideoBinding
@@ -19,6 +18,8 @@ import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.datasource.ByteArrayDataSource
+import androidx.media3.datasource.DataSource
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.ProgressiveMediaSource
@@ -76,7 +77,9 @@ class VideoActivity : AppCompatActivity() {
             Timber.tag(TAG).d("videoBytes.length: %s", bytes.size)
 
             // Create MediaSource from ByteArray
-            val dataSourceFactory = ByteArrayDataSourceFactory(bytes)
+            // Media3's ByteArrayDataSource honors the requested position, which is needed for videos where the
+            // `moov` atom is stored after the `mdat` atom (i.e. not "fast start")
+            val dataSourceFactory = DataSource.Factory { ByteArrayDataSource(bytes) }
             val mediaItem = MediaItem.Builder().setUri(Uri.EMPTY)
                 .setMimeType(MimeTypes.VIDEO_H264)
                 .build()
