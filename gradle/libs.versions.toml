@@ -1,5 +1,5 @@
 [versions]
-elimuContentProvider = "1.4.75"
+elimuContentProvider = "1.4.104"
 material = "1.13.0"
 junit = "4.13.2"
 glide = "5.0.7"
@@ -11,7 +11,7 @@ timber = "5.0.1"
 coroutines = "1.11.0"
 lifecycle = "2.10.0"
 hilt = "2.57.1"
-androidMedia3 = "1.8.0"
+androidMedia3 = "1.10.1"
 androidGradlePlugin = "8.9.1"
 kotlinGradlePlugin = "2.2.0"
 
