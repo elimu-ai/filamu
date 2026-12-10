@@ -32,6 +32,7 @@
 
         <activity
             android:name=".ui.video.VideoActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
             android:theme="@style/AppTheme.NoTitle.Fullscreen"
             android:exported="false"/>
     </application>
