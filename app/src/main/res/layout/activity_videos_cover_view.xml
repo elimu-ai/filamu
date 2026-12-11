@@ -22,6 +22,14 @@
             android:src="@color/colorAccent"
             tools:contentDescription="Grace in Space" />
 
+        <ImageView
+            android:id="@+id/playIconImageView"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_centerInParent="true"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_play_overlay" />
+
         <TextView
             android:id="@+id/coverTitleTextView"
             android:layout_width="match_parent"
