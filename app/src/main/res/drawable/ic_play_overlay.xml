@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Play icon shown on top of each video cover. The dark circle keeps the white triangle visible on light and dark posters. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#8A000000"
+        android:pathData="M12,2A10,10 0,1 0,12 22A10,10 0,1 0,12 2Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M10,7.5L10,16.5L16,12Z" />
+</vector>
