@@ -106,6 +106,9 @@ class VideoActivity : AppCompatActivity() {
                             context = this@VideoActivity,
                             analyticsApplicationId = BuildConfig.ANALYTICS_APPLICATION_ID)
                         isVideoPlaybackCompleted = true
+
+                        // Return to the list of videos
+                        finish()
                     }
                 }
 
