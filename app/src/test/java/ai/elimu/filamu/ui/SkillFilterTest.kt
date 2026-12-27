@@ -37,6 +37,24 @@ class SkillFilterTest {
     }
 
     @Test
+    fun fromSkillNames_returnsMatchingFilter() {
+        assertEquals(
+            SkillFilter.Literacy(LiteracySkill.SYLLABLE_NAMING),
+            SkillFilter.fromSkillNames("SYLLABLE_NAMING", null)
+        )
+        assertEquals(
+            SkillFilter.Numeracy(NumeracySkill.ADDITION),
+            SkillFilter.fromSkillNames(null, "ADDITION")
+        )
+    }
+
+    @Test
+    fun fromSkillNames_defaultsToAll() {
+        assertEquals(SkillFilter.All, SkillFilter.fromSkillNames(null, null))
+        assertEquals(SkillFilter.All, SkillFilter.fromSkillNames("UNKNOWN", null))
+    }
+
+    @Test
     fun entries_includeEverySkill() {
         assertEquals(
             1 + LiteracySkill.values().size + NumeracySkill.values().size,

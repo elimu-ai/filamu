@@ -60,7 +60,12 @@ class VideosActivity : AppCompatActivity() {
         binding = ActivityVideosBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        selectedFilter = SkillFilter.entries[savedInstanceState?.getInt(KEY_FILTER_INDEX) ?: 0]
+        // A selection made before the Activity was re-created takes priority over the launch Intent
+        selectedFilter = savedInstanceState?.let { SkillFilter.entries[it.getInt(KEY_FILTER_INDEX)] }
+            ?: SkillFilter.fromSkillNames(
+                intent.getStringExtra(SkillFilter.EXTRA_LITERACY_SKILL),
+                intent.getStringExtra(SkillFilter.EXTRA_NUMERACY_SKILL)
+            )
         initNavigationDrawer()
 
         initViewModels()
