@@ -142,13 +142,13 @@ class VideosActivity : AppCompatActivity() {
                     )
                     intent.putExtra(BundleKeys.KEY_VIDEO_TITLE, video.title)
 
-                    LearningEventUtil.reportVideoLearningEvent(
-                        videoGson = video,
-                        JSONObject().apply {
-                            put("eventType", LearningEventType.VIDEO_OPENED)
-                        },
-                        context = this@VideosActivity,
-                        analyticsApplicationId = BuildConfig.ANALYTICS_APPLICATION_ID)
+//                    LearningEventUtil.reportVideoLearningEvent(
+//                        videoGson = video,
+//                        JSONObject().apply {
+//                            put("eventType", LearningEventType.VIDEO_OPENED)
+//                        },
+//                        context = this@VideosActivity,
+//                        analyticsApplicationId = BuildConfig.ANALYTICS_APPLICATION_ID)
 
                     startActivity(intent)
                 }
