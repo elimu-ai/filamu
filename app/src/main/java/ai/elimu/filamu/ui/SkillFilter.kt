@@ -26,5 +26,18 @@ sealed interface SkillFilter {
         val entries: List<SkillFilter> = listOf(All) +
                 LiteracySkill.values().map { Literacy(it) } +
                 NumeracySkill.values().map { Numeracy(it) }
+
+        /** Intent extra holding the name of a [LiteracySkill]. */
+        const val EXTRA_LITERACY_SKILL = "ai.elimu.extra.LITERACY_SKILL"
+
+        /** Intent extra holding the name of a [NumeracySkill]. */
+        const val EXTRA_NUMERACY_SKILL = "ai.elimu.extra.NUMERACY_SKILL"
+
+        /** Returns [All] if neither name matches a skill. */
+        fun fromSkillNames(literacySkill: String?, numeracySkill: String?): SkillFilter =
+            entries.firstOrNull {
+                (it is Literacy && it.skill.name == literacySkill) ||
+                        (it is Numeracy && it.skill.name == numeracySkill)
+            } ?: All
     }
 }

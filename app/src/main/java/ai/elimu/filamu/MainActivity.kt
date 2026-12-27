@@ -1,5 +1,6 @@
 package ai.elimu.filamu
 
+import ai.elimu.filamu.ui.SkillFilter
 import ai.elimu.filamu.ui.VideosActivity
 import android.content.Intent
 import android.os.Bundle
@@ -24,6 +25,10 @@ class MainActivity : AppCompatActivity() {
         super.onStart()
 
         val intent = Intent(this, VideosActivity::class.java)
+        // Forward the skill to show, if the app was launched with one (e.g. by the Launcher)
+        for (key in listOf(SkillFilter.EXTRA_LITERACY_SKILL, SkillFilter.EXTRA_NUMERACY_SKILL)) {
+            intent.putExtra(key, this.intent.getStringExtra(key))
+        }
         startActivity(intent)
 
         finish()
