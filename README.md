@@ -27,7 +27,7 @@ adb shell am start --activity-clear-task -n ai.elimu.filamu.debug/ai.elimu.filam
     --es ai.elimu.extra.LITERACY_SKILL LETTER_IDENTIFICATION
 ```
 
-### Content Provider Utils 📦
+### Content Provider Utils 🛠️
 
 If you want to make changes to the elimu.ai Content Provider's utility library, see testing instructions at https://github.com/elimu-ai/content-provider/blob/main/README.md#utils-snapshot
 
