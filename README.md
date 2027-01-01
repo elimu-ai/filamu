@@ -12,6 +12,21 @@ Literacy skills:
 
 ## Development
 
+### Open a Skill Category 🎯
+
+Other apps can open the video list filtered by a skill, by adding one of these string extras to the launch
+Intent. The value is the name of a `LiteracySkill` or `NumeracySkill`.
+
+* `ai.elimu.extra.LITERACY_SKILL`
+* `ai.elimu.extra.NUMERACY_SKILL`
+
+Use `FLAG_ACTIVITY_CLEAR_TASK`, so that the extra is also received if the app is already running.
+
+```
+adb shell am start --activity-clear-task -n ai.elimu.filamu.debug/ai.elimu.filamu.MainActivity \
+    --es ai.elimu.extra.LITERACY_SKILL LETTER_IDENTIFICATION
+```
+
 ### Content Provider Utils 📦
 
 If you want to make changes to the elimu.ai Content Provider's utility library, see testing instructions at https://github.com/elimu-ai/content-provider/blob/main/README.md#utils-snapshot
@@ -45,18 +60,3 @@ To perform a release, follow these steps:
   &nbsp;•&nbsp;
   <a href="https://www.drips.network/app/drip-lists/41305178594442616889778610143373288091511468151140966646158126636698">Support 💜</a>
 </p>
-
-## Open a Skill Category 🎯
-
-Other apps can open the video list filtered by a skill, by adding one of these string extras to the launch
-Intent. The value is the name of a `LiteracySkill` or `NumeracySkill`.
-
-* `ai.elimu.extra.LITERACY_SKILL`
-* `ai.elimu.extra.NUMERACY_SKILL`
-
-Use `FLAG_ACTIVITY_CLEAR_TASK`, so that the extra is also received if the app is already running.
-
-```
-adb shell am start --activity-clear-task -n ai.elimu.filamu.debug/ai.elimu.filamu.MainActivity \
-    --es ai.elimu.extra.LITERACY_SKILL LETTER_IDENTIFICATION
-```
